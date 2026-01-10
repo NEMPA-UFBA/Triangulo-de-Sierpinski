@@ -168,7 +168,7 @@ class Cena3(MovingCameraScene):
         triangulos_atuais = VGroup(triangulo_inicial, z_index=0)  # Começar com um VGroup
         
         # Construir o fractal de Sierpiński rapidamente
-        for k in range(8):
+        for k in range(9):
             novos_triangulos = VGroup()
             for triângulo in triangulos_atuais:
                 pontos = triângulo.get_vertices()
@@ -199,7 +199,7 @@ class Cena3(MovingCameraScene):
         quadrado1 = Square(side_length=6, fill_color=YELLOW, fill_opacity=0.3, stroke_width=2)
         area_val = 1 * (6 ** 2)
         eps_val = MathTex(r"\varepsilon = ", f"{area_val}").to_edge(UR).scale(0.7).set_z_index(2)
-        area_text = MathTex(r"\sum \text{Área}(R_i) < \varepsilon").to_edge(UP).scale(0.7).set_z_index(2)
+        area_text = MathTex(r"\sum \text{Área}(R_i) < \varepsilon").to_edge(UL).scale(0.7).set_z_index(2)
         eps_to_zero = MathTex(r"\varepsilon \to 0").next_to(area_text, DOWN, buff=0).scale(0.7).set_z_index(2)
         bg_area = always_redraw(lambda: BackgroundRectangle(
             eps_val, buff=0.25, color=YELLOW, fill_opacity=0.25, stroke_width=2, stroke_opacity=1, stroke_color=WHITE, z_index=-1
